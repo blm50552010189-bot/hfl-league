@@ -1,141 +1,113 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050914">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HFL League</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#050914;color:white;
- font-family:Arial,sans-serif;
- min-height:100vh;
-}
-header{
- display:flex;align-items:center;justify-content:space-between;
- padding:10px 20px;background:#09162d;
- border-bottom:1px solid #305584;
-}
-.logo{font-size:28px;font-weight:900;color:#e0edff}
-small{color:#91b8e8}
-main{padding:14px}
-.home{
- display:grid;grid-template-columns:1.3fr 1fr;
- gap:14px;align-items:stretch;
-}
-.hero{
- padding:18px;border-radius:18px;
- background:radial-gradient(ellipse at top,#23579b,#0a1831 60%,#050914);
- border:1px solid #305584;
- display:flex;flex-direction:column;justify-content:center;
- text-align:center;
-}
-h1{font-size:clamp(24px,5vw,48px);margin:8px 0}
-p{color:#b9cce5}
-button{
- color:white;background:#102440;border:1px solid #305584;
- border-radius:12px;padding:12px;font:inherit;
- cursor:pointer;touch-action:manipulation;
-}
-.play{
- background:linear-gradient(135deg,#1677ff,#1249b4);
- font-size:22px;font-weight:bold;
-}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.menu button{min-height:54px}
-#panel{
- padding:18px;background:#101e35;
- border:1px solid #305584;border-radius:16px;
-}
-[hidden]{display:none!important}
-input{
- width:100%;padding:12px;margin:8px 0;
- background:#071326;color:white;border:1px solid #456;
- border-radius:8px;
-}
-#rotate{display:none}
-@media (orientation:portrait){
- #app{display:none}
- #rotate{
-  min-height:100dvh;display:flex;
-  flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:24px;
-  background:radial-gradient(circle,#17375d,#050914);
- }
-}
-@media (orientation:landscape) and (max-height:420px){
- header{padding:5px 14px}
- main{padding:8px}
- .hero{padding:8px}
- .hero p{margin:4px}
- .menu button{min-height:40px;padding:6px}
-}
+body{margin:0;background:#050b18;color:white;font-family:Arial,sans-serif}
+#game{min-height:100dvh;background:linear-gradient(90deg,#050b18dd,#050b1833),url('hfl-cover.png') center/cover;display:flex;align-items:center;padding:5%}
+.panel{width:360px;max-width:100%;padding:22px;background:#071122e8;border:1px solid #34435d;border-radius:18px}
+h1{font-size:38px;margin:0;color:#fff}
+p{color:#c4d2e8}
+button,input{font:inherit;border:0;border-radius:10px;padding:12px;width:100%;margin:5px 0}
+button{background:#173b72;color:white;cursor:pointer;font-weight:bold}
+button:hover{background:#23599e}
+.primary{background:#e4b84e;color:#101827}
+#rotate{display:none;position:fixed;inset:0;background:#080f20;z-index:100;align-items:center;justify-content:center;text-align:center;font-size:24px;padding:20px}
+#match{display:none;width:100%;text-align:center}
+#pitch{position:relative;height:48vh;min-height:160px;background:repeating-linear-gradient(90deg,#267a43 0 10%,#318b4c 10% 20%);border:3px solid white;border-radius:8px;overflow:hidden}
+#goal{position:absolute;left:38%;top:5%;width:24%;height:22%;border:3px solid white;background:#ffffff33}
+#ball{position:absolute;bottom:12%;left:46%;font-size:34px}
+.controls{display:flex;gap:8px}
+#notice{min-height:28px;color:#ffe093}
+@media(orientation:portrait) and (max-width:900px){#rotate{display:flex}}
 </style>
 </head>
 <body>
-<div id="rotate">
- <div style="font-size:64px">📱↪️</div>
- <h2>لف الموبايل بالعرض</h2>
- <p>لأفضل تجربة في HFL League</p>
+<div id="rotate">📱 لف الموبايل بالعرض عشان تلعب HFL League</div>
+<main id="game">
+<section class="panel" id="home">
+<h1>👑 HFL LEAGUE</h1>
+<p>عالم كرة القدم</p>
+<button class="primary" onclick="startMatch()">⚽ العب الآن</button>
+<button onclick="team()">🏆 فريقي</button>
+<button onclick="showInfo()">ℹ️ عن اللعبة</button>
+<div id="extra"></div>
+</section>
+<section id="match">
+<h2>HFL — تحدي ضربات الجزاء</h2>
+<p id="score"></p>
+<div id="pitch">
+<div id="goal"></div>
+<div id="ball">⚽</div>
 </div>
-
-<div id="app">
-<header>
- <div class="logo">👑 HFL</div>
- <small>LEAGUE</small>
-</header>
-<main>
-<div id="home" class="home">
- <section class="hero">
-  <div style="font-size:40px">🏟️</div>
-  <h1>HFL LEAGUE</h1>
-  <p>اصنع فريقك وابدأ رحلتك</p>
-  <button class="play" onclick="openPage('المباراة')">▶ العب الآن</button>
- </section>
- <div class="menu">
-  <button onclick="openPage('تشكيلتي')">👥 تشكيلتي</button>
-  <button onclick="openPage('الانتقالات')">🔄 الانتقالات</button>
-  <button onclick="openPage('البطولات')">🏆 البطولات</button>
-  <button onclick="openPage('الملعب')">🏟️ الملعب</button>
-  <button onclick="openPage('الأطقم')">👕 الأطقم</button>
-  <button onclick="openPage('الإعدادات')">⚙️ الإعدادات</button>
- </div>
+<p id="notice">اختار اتجاه التسديدة</p>
+<div class="controls" id="controls">
+<button onclick="shoot(0)">يسار</button>
+<button onclick="shoot(1)">وسط</button>
+<button onclick="shoot(2)">يمين</button>
 </div>
-
-<section id="panel" hidden>
- <h2 id="heading"></h2>
- <div id="content"></div>
- <button onclick="goHome()">↩ الرئيسية</button>
+<button onclick="home()">القائمة الرئيسية</button>
 </section>
 </main>
-</div>
 <script>
-const home=document.getElementById('home');
-const panel=document.getElementById('panel');
-const content=document.getElementById('content');
-
-function openPage(name){
- home.hidden=true;
- panel.hidden=false;
- document.getElementById('heading').textContent=name;
- content.textContent='القسم ده تحت التطوير.';
- if(name==='تشكيلتي'){
-  content.innerHTML='<label>اسم فريقك</label><input id="team" placeholder="اسم الفريق"><button onclick="saveTeam()">حفظ</button>';
-  document.getElementById('team').value=localStorage.getItem('hfl_team')||'';
- }
- if(name==='الانتقالات'){
-  content.innerHTML='<input placeholder="ابحث عن لاعب"><p>قاعدة بيانات اللاعبين لم تُربط بعد.</p>';
- }
+let goals=0,shots=0,busy=false,timer;
+function team(){
+document.getElementById('extra').innerHTML=
+'<input id="teamName" placeholder="اسم فريقك"><button onclick="saveTeam()">حفظ الفريق</button>';
+document.getElementById('teamName').value=localStorage.getItem('hfl_team')||'';
 }
 function saveTeam(){
- localStorage.setItem('hfl_team',document.getElementById('team').value);
- alert('تم حفظ اسم الفريق');
+const name=document.getElementById('teamName').value.trim();
+if(name){localStorage.setItem('hfl_team',name);document.getElementById('extra').textContent='تم حفظ الفريق: '+name;}
 }
-function goHome(){
- home.hidden=false;
- panel.hidden=true;
+function showInfo(){
+document.getElementById('extra').textContent='HFL League — لعبة كرة قدم وتحدي ضربات الجزاء.';
+}
+function startMatch(){
+goals=0;shots=0;busy=false;
+document.getElementById('home').style.display='none';
+document.getElementById('match').style.display='block';
+document.getElementById('controls').style.display='flex';
+document.getElementById('notice').textContent='اختار اتجاه التسديدة';
+resetBall();updateScore();
+}
+function resetBall(){
+const b=document.getElementById('ball');
+b.style.transition='none';b.style.left='46%';b.style.bottom='12%';
+}
+function updateScore(){
+document.getElementById('score').textContent='الأهداف: '+goals+' | التسديدات: '+shots+' / 5';
+}
+function shoot(dir){
+if(busy||shots>=5)return;
+busy=true;
+const keeper=Math.floor(Math.random()*3);
+const b=document.getElementById('ball');
+b.style.transition='all .45s ease';
+b.style.left=[39,48,57][dir]+'%';
+b.style.bottom='78%';
+shots++;
+const goal=dir!==keeper;
+if(goal)goals++;
+updateScore();
+timer=setTimeout(()=>{
+document.getElementById('notice').textContent=goal?'جوووول! ⚽':'الحارس صدها!';
+timer=setTimeout(()=>{
+if(shots===5){
+document.getElementById('notice').textContent='انتهى التحدي! سجلت '+goals+' من 5';
+document.getElementById('controls').style.display='none';
+}else{resetBall();busy=false;}
+},700);
+},450);
+}
+function home(){
+clearTimeout(timer);
+busy=false;
+document.getElementById('match').style.display='none';
+document.getElementById('home').style.display='block';
 }
 </script>
 </body>
